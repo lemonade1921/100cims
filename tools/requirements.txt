@@ -1,0 +1,4 @@
+pmtiles==3.*
+Pillow
+numpy
+certifi

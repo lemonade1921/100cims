@@ -1,0 +1,13 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+__pycache__/
+.venv/
+*.jks
+*.keystore
+# Built by tools/build_map.py; over GitHub's 100 MB file limit
+app/src/main/assets/map.pmtiles
+app/src/main/assets/terrain.pmtiles

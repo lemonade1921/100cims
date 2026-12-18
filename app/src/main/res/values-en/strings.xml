@@ -1,0 +1,79 @@
+<resources>
+    <string name="tab_map">Map</string>
+    <string name="tab_list">Summits</string>
+    <string name="tab_progress">Progress</string>
+    <string name="filter_all">All</string>
+    <string name="filter_pending">To do</string>
+    <string name="filter_done">Climbed</string>
+    <string name="filter_essential">Essential</string>
+    <string name="map_description">Map of the summits</string>
+    <string name="map_show_all">Show the whole area</string>
+    <string name="search_hint">Search summit or comarca</string>
+    <string name="search_clear">Clear search</string>
+    <string name="sort">Sort</string>
+    <string name="sort_name">Name</string>
+    <string name="sort_altitude">Altitude</string>
+    <string name="sort_comarca">Comarca</string>
+    <string name="sort_selected">Selected</string>
+    <string name="list_empty">No summit matches this search and these filters.</string>
+    <string name="coordinates">Coordinates: %1$s</string>
+    <string name="state_done">Climbed</string>
+    <string name="state_essential">Essential, to do</string>
+    <string name="state_pending">To do</string>
+    <string name="essential_explained">Essential summit: counts towards your first 100.</string>
+    <string name="non_essential_explained">Not an essential summit: it will count once you have climbed your first 100 essentials.</string>
+    <string name="restriction_seasonal">Access is restricted every year (%1$s – %2$s) to protect wildlife. The FEEC does not validate ascents in this period.</string>
+    <string name="restriction_works">The chapel on the summit is being restored. The FEEC does not validate ascents until the works end.</string>
+    <string name="add_ascent">Log ascent</string>
+    <string name="add_another_ascent">Log another ascent</string>
+    <string name="show_on_map">Map</string>
+    <string name="note_optional">Note (optional)</string>
+    <string name="too_early">The challenge began on 1 July 2006. This ascent will not count.</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="close">Close</string>
+    <string name="delete_ascent">Delete</string>
+    <string name="delete_ascent_question">Delete this ascent?</string>
+    <string name="delete_ascent_detail">%1$s, %2$s. This cannot be undone.</string>
+    <string name="stage_first">Your first 100 summits</string>
+    <string name="stage_next">On the way to %1$d×100 summits</string>
+    <string name="stage_all">You have completed 5×100 summits</string>
+    <string name="stage_reached">%1$d summits, reached</string>
+    <string name="stage_not_reached">%1$d summits, not reached yet</string>
+    <string name="summary">Summary</string>
+    <string name="fact_all">Summits on the list</string>
+    <string name="fact_essential">Essential summits</string>
+    <string name="fact_highest">Highest summit</string>
+    <string name="by_year">Ascents by year</string>
+    <string name="deadline">The FEEC must receive your validation sheets by 31 December. At most 100 summits a year.</string>
+    <string name="by_comarca">By comarca</string>
+    <string name="more">More options</string>
+    <string name="export">Export ascents</string>
+    <string name="import_file">Import ascents</string>
+    <string name="about">About</string>
+    <string name="export_done">Ascents exported</string>
+    <string name="import_bad_file">This file is not a 100cims export. Nothing was changed.</string>
+    <string name="storage_error">The file could not be read or saved. Try again.</string>
+    <string name="about_text">Works offline. It has no Internet or location permission and collects no data. Your ascents are stored only on this device, so export them now and then.\n\nUnofficial app. The 100 Cims challenge belongs to the FEEC, and ascents must be validated at feec.cat. Access restrictions are those published on 18 Dec 2026: check them before you go.\n\nMap: © OpenStreetMap contributors (ODbL), Protomaps.\nRelief: Terrain Tiles, with data from EU-DEM (Copernicus), SRTM (NASA/USGS) and ETOPO1 (NOAA).\nSummit list: FEEC.\nSoftware: MapLibre Native (BSD), Jetpack Compose and Material Symbols (Apache 2.0).\nFonts: Bricolage Grotesque and Noto Sans (OFL).</string>
+    <plurals name="summit_count">
+        <item quantity="one">%d summit</item>
+        <item quantity="other">%d summits</item>
+    </plurals>
+    <plurals name="import_done">
+        <item quantity="one">%d new ascent imported</item>
+        <item quantity="other">%d new ascents imported</item>
+    </plurals>
+    <plurals name="essentials_left">
+        <item quantity="one">%d essential summit to go</item>
+        <item quantity="other">%d essential summits to go</item>
+    </plurals>
+    <plurals name="summits_left">
+        <item quantity="one">%d summit to go</item>
+        <item quantity="other">%d summits to go</item>
+    </plurals>
+    <plurals name="on_hold">
+        <item quantity="one">%d non-essential summit climbed. It will count after your first 100.</item>
+        <item quantity="other">%d non-essential summits climbed. They will count after your first 100.</item>
+    </plurals>
+</resources>

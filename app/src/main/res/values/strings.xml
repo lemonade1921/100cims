@@ -1,0 +1,88 @@
+<resources>
+    <string name="app_name" translatable="false">100cims</string>
+    <string name="tab_map">Mapa</string>
+    <string name="tab_list">Cims</string>
+    <string name="tab_progress">Progrés</string>
+    <string name="filter_all">Tots</string>
+    <string name="filter_pending">Pendents</string>
+    <string name="filter_done">Fets</string>
+    <string name="filter_essential">Essencials</string>
+    <string name="map_description">Mapa dels cims</string>
+    <string name="map_show_all">Mostra tot el territori</string>
+    <string name="map_attribution" translatable="false">© OpenStreetMap</string>
+    <string name="search_hint">Cerca cim o comarca</string>
+    <string name="search_clear">Esborra la cerca</string>
+    <string name="sort">Ordena</string>
+    <string name="sort_name">Nom</string>
+    <string name="sort_altitude">Altitud</string>
+    <string name="sort_comarca">Comarca</string>
+    <string name="sort_selected">Seleccionat</string>
+    <string name="list_empty">Cap cim coincideix amb la cerca i els filtres.</string>
+    <string name="altitude" translatable="false">%1$d m</string>
+    <string name="altitude_and_comarca" translatable="false">%1$d m · %2$s</string>
+    <string name="coordinates">Coordenades: %1$s</string>
+    <string name="state_done">Fet</string>
+    <string name="state_essential">Essencial, pendent</string>
+    <string name="state_pending">Pendent</string>
+    <string name="essential_explained">Cim essencial: compta per als primers 100.</string>
+    <string name="non_essential_explained">Cim no essencial: comptarà quan hagis completat els primers 100 cims essencials.</string>
+    <string name="restriction_seasonal">Accés restringit cada any (%1$s – %2$s) per protegir la fauna. La FEEC no valida ascensions en aquest període.</string>
+    <string name="restriction_works">Hi ha obres a la capella del cim. La FEEC no en valida les ascensions mentre durin.</string>
+    <string name="add_ascent">Registra l’ascensió</string>
+    <string name="add_another_ascent">Afegeix una altra ascensió</string>
+    <string name="show_on_map">Mapa</string>
+    <string name="note_optional">Nota (opcional)</string>
+    <string name="too_early">El repte va començar l’1 de juliol de 2006. Aquesta ascensió no comptarà.</string>
+    <string name="save">Desa</string>
+    <string name="cancel">Cancel·la</string>
+    <string name="ok">D’acord</string>
+    <string name="close">Tanca</string>
+    <string name="delete_ascent">Suprimeix</string>
+    <string name="delete_ascent_question">Vols suprimir l’ascensió?</string>
+    <string name="delete_ascent_detail">%1$s, %2$s. No es pot desfer.</string>
+    <string name="stage_first">Els teus primers 100 cims</string>
+    <string name="stage_next">Camí dels %1$d×100 cims</string>
+    <string name="stage_all">Has completat els 5×100 cims</string>
+    <string name="stage_reached">%1$d cims, assolit</string>
+    <string name="stage_not_reached">%1$d cims, pendent</string>
+    <string name="summary">Resum</string>
+    <string name="fact_all">Cims del llistat</string>
+    <string name="fact_essential">Cims essencials</string>
+    <string name="fact_highest">Cim més alt</string>
+    <string name="by_year">Ascensions per any</string>
+    <string name="deadline">La FEEC ha de rebre els fulls de validació abans del 31 de desembre. Màxim 100 cims per any.</string>
+    <string name="by_comarca">Per comarca</string>
+    <string name="more">Més opcions</string>
+    <string name="export">Exporta les ascensions</string>
+    <string name="import_file">Importa ascensions</string>
+    <string name="about">Quant a l’aplicació</string>
+    <string name="export_done">Ascensions exportades</string>
+    <string name="import_bad_file">Aquest fitxer no és una exportació de 100cims. No s’ha canviat res.</string>
+    <string name="storage_error">No s’ha pogut llegir o desar el fitxer. Torna-ho a provar.</string>
+    <string name="about_text">Funciona sense connexió. No té permís d’accés a Internet ni a la ubicació, i no recull cap dada. Les ascensions es desen només en aquest dispositiu: exporta-les de tant en tant.\n\nAplicació no oficial. El repte dels 100 Cims és de la FEEC, i les ascensions s’han de validar a feec.cat. Les restriccions d’accés són les publicades el 18/12/2026: comprova-les abans de sortir.\n\nMapa: © col·laboradors d’OpenStreetMap (ODbL), Protomaps.\nRelleu: Terrain Tiles, amb dades d’EU-DEM (Copernicus), SRTM (NASA/USGS) i ETOPO1 (NOAA).\nLlistat de cims: FEEC.\nProgramari: MapLibre Native (BSD), Jetpack Compose i Material Symbols (Apache 2.0).\nLletres: Bricolage Grotesque i Noto Sans (OFL).</string>
+    <plurals name="summit_count">
+        <item quantity="one">%d cim</item>
+        <item quantity="many">%d cims</item>
+        <item quantity="other">%d cims</item>
+    </plurals>
+    <plurals name="import_done">
+        <item quantity="one">%d ascensió nova importada</item>
+        <item quantity="many">%d ascensions noves importades</item>
+        <item quantity="other">%d ascensions noves importades</item>
+    </plurals>
+    <plurals name="essentials_left">
+        <item quantity="one">Et falta %d cim essencial</item>
+        <item quantity="many">Et falten %d cims essencials</item>
+        <item quantity="other">Et falten %d cims essencials</item>
+    </plurals>
+    <plurals name="summits_left">
+        <item quantity="one">Et falta %d cim</item>
+        <item quantity="many">Et falten %d cims</item>
+        <item quantity="other">Et falten %d cims</item>
+    </plurals>
+    <plurals name="on_hold">
+        <item quantity="one">%d cim no essencial fet, que comptarà després dels primers 100.</item>
+        <item quantity="many">%d cims no essencials fets, que comptaran després dels primers 100.</item>
+        <item quantity="other">%d cims no essencials fets, que comptaran després dels primers 100.</item>
+    </plurals>
+</resources>
