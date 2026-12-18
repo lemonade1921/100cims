@@ -25,7 +25,7 @@ android {
     }
     buildFeatures { compose = true }
     // The map files are read by byte range straight from the APK, so they must stay uncompressed.
-    androidResources { noCompress += "pmtiles"; generateLocaleConfig = true }
+    androidResources { noCompress += "pmtiles"; localeFilters += "ca" }
     // Do not embed the dependency list that only Google can decrypt.
     dependenciesInfo { includeInApk = false; includeInBundle = false }
 }

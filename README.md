@@ -1,7 +1,7 @@
 # 100cims
 
 Offline, private Android app to track the [100 Cims challenge](https://www.feec.cat/activitats/100-cims/) of the
-Federació d'Entitats Excursionistes de Catalunya (FEEC). Interface in Catalan and English.
+Federació d'Entitats Excursionistes de Catalunya (FEEC). The interface is in Catalan.
 
 Unofficial: this app is not made or endorsed by the FEEC, and ascents still have to be validated with them.
 
