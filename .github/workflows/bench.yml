@@ -1,0 +1,49 @@
+name: Rendiment
+on: { push: { branches: ["prova/**"] } }
+permissions: { contents: write }
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix: { variant: [vell, nou, nou-gl] }
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - run: |
+          cp -r bench "$RUNNER_TEMP/bench"
+          if [ "${{ matrix.variant }}" = vell ]; then
+            git checkout -q origin/main -- app tools gradle; rm -f app/src/main/java/io/github/lemonade1921/centcims/{data/Settings,data/BackupFolder,ui/SettingsScreen}.kt
+          fi
+          cp "$RUNNER_TEMP/bench/Bench.kt" app/src/main/java/io/github/lemonade1921/centcims/ui/
+          sed -i 's/^            map = m$/            map = m\n            bench(view, m)/' app/src/main/java/io/github/lemonade1921/centcims/ui/MapScreen.kt
+          grep -c 'bench(view' app/src/main/java/io/github/lemonade1921/centcims/ui/MapScreen.kt
+          if [ "${{ matrix.variant }}" = nou-gl ]; then sed -i 's/if (vulkan) RenderingEngine.Type.VULKAN else/if (false) RenderingEngine.Type.VULKAN else/' app/src/main/java/io/github/lemonade1921/centcims/CimsApplication.kt; fi
+      - uses: ./.github/actions/mapa
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: |
+          set -o pipefail
+          ./gradlew assembleDebug 2>&1 | tee b.log || { grep -E '^e: |What went wrong' -A3 b.log | head -20 | sed 's/^/::error::/'; exit 1; }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disk-size: 6G
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash bench/run.sh
+      - run: |
+          echo "::notice title=${{ matrix.variant }}::$(paste -sd'|' bench.txt | sed 's/%/%25/g; s/|/%0A/g')"
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git fetch -q origin; git stash -uq || true
+          git checkout -q --orphan "resultats/${{ matrix.variant }}"; git rm -rfq . || true; git stash show -p 'stash@{0}' >/dev/null 2>&1 || true
+          git checkout -q 'stash@{0}^3' -- shot.png bench.txt
+          ls -la app/src/main/assets 2>/dev/null || true
+          git add shot.png bench.txt; git commit -qm resultats; git push -qf origin HEAD
