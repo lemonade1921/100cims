@@ -1,68 +1,127 @@
+<div align="center">
+
+<img src="docs/icona.svg" width="112" alt="Icona de 100cims">
+
 # 100cims
 
-Offline, private Android app to track the [100 Cims challenge](https://www.feec.cat/activitats/100-cims/) of the
-Federació d'Entitats Excursionistes de Catalunya (FEEC). The interface is in Catalan.
+**Segueix el teu repte dels 100 Cims, sense connexió i sense comptes.**
 
-Unofficial: this app is not made or endorsed by the FEEC, and ascents still have to be validated with them.
+[![Darrera versió](https://img.shields.io/github/v/release/lemonade1921/100cims?label=versi%C3%B3&color=1F6B4F)](https://github.com/lemonade1921/100cims/releases/latest)
+[![Compilació](https://img.shields.io/github/actions/workflow/status/lemonade1921/100cims/build.yml?branch=main&label=compilaci%C3%B3)](https://github.com/lemonade1921/100cims/actions/workflows/build.yml)
+![Android 8.0 o posterior](https://img.shields.io/badge/Android-8.0%2B-1F6B4F)
+![Sense permís d'Internet](https://img.shields.io/badge/perm%C3%ADs_d'Internet-cap-1F6B4F)
 
-- **Mapa**: all 522 summits on a hiking map with relief, footpaths and tracks. Tap a summit to log an ascent.
-- **Cims**: search by name or comarca, sort, and filter by climbed, to do and essential.
-- **Progrés**: progress towards 100 to 500 summits, by year and by comarca. Export and import.
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/lemonade1921/100cims"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Afegeix 100cims a Obtainium" height="56"></a>
 
-## Privacy
+o [**baixa l'APK**](https://github.com/lemonade1921/100cims/releases/latest)
 
-- The app has no Internet permission, so Android itself stops it from going online. It has no location permission either.
-- Ascents live in one JSON file in the app's private storage. Cloud backup is off; direct phone-to-phone transfer is on.
-- No analytics, accounts or Google Play Services.
+</div>
 
-Uninstalling the app deletes the ascents. Use **Progrés > ⋮ > Exporta les ascensions** to keep a copy.
+<p align="center">
+  <img src="docs/captures/mapa.png" width="19%" alt="Mapa amb tots els cims">
+  <img src="docs/captures/mapa-detall.png" width="19%" alt="Mapa de detall amb relleu i camins">
+  <img src="docs/captures/cims.png" width="19%" alt="Llista de cims">
+  <img src="docs/captures/progres.png" width="19%" alt="Progrés del repte">
+  <img src="docs/captures/ajustos-fosc.png" width="19%" alt="Ajustos amb el tema fosc">
+</p>
 
-## How progress is counted
+100cims és una aplicació d'Android per portar el compte del [repte dels 100 Cims](https://www.feec.cat/activitats/100-cims/)
+de la Federació d'Entitats Excursionistes de Catalunya (FEEC).
 
-Taken from the [FEEC rules](https://www.feec.cat/activitats/100-cims/normativa-i-funcionament/) in force since 1 January 2024:
+> [!NOTE]
+> Aplicació no oficial: la FEEC no l'ha feta ni l'avala. Les ascensions s'han de continuar validant a la FEEC.
 
-- Ascents count from 1 July 2006. Climbing a summit again does not count twice.
-- The first 100 must come from the 150 essential summits. Other summits climbed before 1 July 2019 count too.
-- After that, every 100 summits on the list complete another stage, up to 5×100.
+## Funcions
 
-Not modelled: whether the FEEC has validated an ascent, the limit of 100 validated summits a year (shown as a note),
-and the children's challenge. The logic is in `data/Progress.kt`.
+- **Mapa.** Els 522 cims del llistat en un mapa excursionista amb relleu, camins i pistes. Toca un cim per registrar-hi
+  una ascensió.
+- **Cims.** Cerca per nom o comarca, ordena la llista i filtra els cims fets, pendents i essencials.
+- **Progrés.** El camí dels 100 als 500 cims, amb les ascensions per any i per comarca.
+- **Còpia de seguretat.** Exporta i importa les ascensions, o tria una carpeta perquè s'hi desi una còpia cada vegada
+  que canviïn.
+- **Aparença.** Tema clar o fosc, fons negre per a pantalles OLED i colors del fons de pantalla (Android 12 o posterior).
 
-## Build
+## Instal·lació
 
-Needs JDK 17 or newer, the Android SDK (platform 37.2) and, for the map, Python 3.11 and the
-[`pmtiles`](https://github.com/protomaps/go-pmtiles) command line tool.
+**Amb [Obtainium](https://github.com/ImranR98/Obtainium) (recomanat).** Des del telèfon, toca el botó *Obtainium* de
+dalt. També pots afegir-hi `https://github.com/lemonade1921/100cims` a mà. Obtainium instal·la la darrera versió i
+t'avisa quan n'hi ha una de nova.
 
-### Offline map
+**A mà.** Baixa l'APK de la [darrera versió](https://github.com/lemonade1921/100cims/releases/latest), obre'l i permet
+la instal·lació d'aplicacions desconegudes si Android t'ho demana.
 
-The two map files (about 150 MB) are over GitHub's file size limit, so build them once before the app:
+## Privadesa
 
-```bash
-python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
-.venv/bin/python tools/build_map.py YYYYMMDD
-```
+- L'aplicació no té permís d'Internet: és el mateix Android qui li impedeix connectar-se. Tampoc no té permís d'ubicació.
+- No hi ha comptes, anuncis ni estadístiques d'ús, i no necessita els serveis de Google Play.
+- Les ascensions es desen només al dispositiu, i a la carpeta que triïs si actives la còpia automàtica.
 
-Use a recent date from <https://maps.protomaps.com/builds>. Run it again to update the map.
+Si desinstal·les l'aplicació, se n'esborren les ascensions. Abans, fes-ne una còpia a **Ajustos › Còpia de seguretat**.
 
-### App
+## Com es compta el progrés
 
-```bash
-./gradlew testDebugUnitTest assembleDebug
-```
+Segons la [normativa de la FEEC](https://www.feec.cat/activitats/100-cims/normativa-i-funcionament/) vigent des de l'1 de
+gener de 2024:
 
-### Summit list
+- Compten les ascensions fetes a partir de l'1 de juliol de 2006. Repetir un cim no suma.
+- Els primers 100 han de ser dels 150 cims essencials. També hi compten els altres cims fets abans de l'1 de juliol de 2019.
+- Després, cada 100 cims del llistat completen una etapa més, fins a 5×100.
 
-`app/src/main/assets/summits.json` is checked in. `tools/fetch_summits.py` rebuilds it from feec.cat, pausing a
-second between requests. Access restrictions are written by hand in `data/Summit.kt`; compare them with the
-[FEEC page](https://www.feec.cat/activitats/100-cims/cims-amb-restriccions-dacces/) when updating.
+L'aplicació no sap si la FEEC ha validat una ascensió, i no inclou el repte infantil. El límit de 100 cims validats per
+any hi surt només com a avís.
 
-## Sources
+## Desenvolupament
 
-| What | Source | Licence |
+Feta amb Kotlin, Jetpack Compose (Material 3 Expressive) i MapLibre Native. Calen el JDK 17 o posterior, l'SDK d'Android
+(plataforma 37.2) i, per generar el mapa, Python 3.11 i l'eina [`pmtiles`](https://github.com/protomaps/go-pmtiles).
+
+1. Genera el mapa una vegada. Els fitxers superen el límit de GitHub i per això no són al repositori. Fes servir una data
+   recent de <https://maps.protomaps.com/builds>.
+
+   ```bash
+   python3 -m venv .venv && .venv/bin/pip install -r tools/requirements.txt
+   .venv/bin/python tools/build_map.py AAAAMMDD
+   ```
+
+2. Passa les proves i compila l'aplicació.
+
+   ```bash
+   ./gradlew testDebugUnitTest assembleDebug
+   ```
+
+<details>
+<summary><b>Publicar una versió</b></summary>
+
+GitHub Actions compila cada canvi. Quan arriba a `main` una `versionName` nova, publica la versió amb l'APK signat i les
+notes de `.github/notes/vX.Y.Z.md`. Cal augmentar també `versionCode`.
+
+La clau de signatura no és al repositori. El flux la llegeix de dos secrets:
+
+| Secret | Contingut |
+| --- | --- |
+| `KEYSTORE_BASE64` | El fitxer de la clau, codificat en base64. L'àlies ha de ser `100cims`. |
+| `KEYSTORE_PASSWORD` | La contrasenya de la clau. |
+
+Les captures d'aquesta pàgina es renoven amb el flux *Captures de pantalla*.
+
+</details>
+
+<details>
+<summary><b>Actualitzar el llistat de cims</b></summary>
+
+`tools/fetch_summits.py` torna a generar `app/src/main/assets/summits.json` a partir de feec.cat. Les restriccions d'accés
+s'escriuen a mà a `data/Summit.kt`: compara-les amb la
+[pàgina de la FEEC](https://www.feec.cat/activitats/100-cims/cims-amb-restriccions-dacces/).
+
+</details>
+
+## Fonts i llicències
+
+| Què | Font | Llicència |
 | --- | --- | --- |
-| Map data | [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, via [Protomaps](https://protomaps.com) | ODbL 1.0 |
-| Relief | [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/): EU-DEM (Copernicus), SRTM (NASA/USGS), ETOPO1 (NOAA) | [Attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) |
-| Summit list | [FEEC](https://www.feec.cat/activitats/100-cims/) | No open licence stated |
-| Map engine | [MapLibre Native](https://github.com/maplibre/maplibre-native) | BSD 2-Clause |
-| UI and icons | Jetpack Compose, Material 3 Expressive, Material Symbols | Apache 2.0 |
-| Fonts | Bricolage Grotesque, Noto Sans | OFL 1.1 |
+| Mapa | Col·laboradors d'[OpenStreetMap](https://www.openstreetmap.org/copyright), via [Protomaps](https://protomaps.com) | ODbL 1.0 |
+| Relleu | [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/): EU-DEM (Copernicus), SRTM (NASA/USGS), ETOPO1 (NOAA) | [Atribució](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) |
+| Llistat de cims | [FEEC](https://www.feec.cat/activitats/100-cims/) | Sense llicència oberta declarada |
+| Motor del mapa | [MapLibre Native](https://github.com/maplibre/maplibre-native) | BSD 2-Clause |
+| Interfície i icones | Jetpack Compose, Material 3 Expressive, Material Symbols | Apache 2.0 |
+| Lletres | Bricolage Grotesque, Noto Sans | OFL 1.1 |
