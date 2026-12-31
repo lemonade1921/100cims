@@ -32,7 +32,7 @@ def find(text, tries=20):
             ui = shell("cat /sdcard/ui.xml")
         except subprocess.CalledProcessError:
             ui = ""
-        spots = re.findall(rf'text="{re.escape(text)}"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', ui)
+        spots = re.findall(rf'(?:text|content-desc)="{re.escape(text)}"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', ui)
         if spots:
             x0, y0, x1, y1 = map(int, spots[-1])  # the navigation bar comes last
             return (x0 + x1) // 2, (y0 + y1) // 2

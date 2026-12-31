@@ -1,12 +1,12 @@
 package io.github.lemonade1921.centcims.ui
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -41,7 +41,7 @@ fun SummitFilters(model: CimsViewModel, modifier: Modifier = Modifier) {
                 ToggleButton(
                     checked = model.status == filter,
                     onCheckedChange = { model.status = filter },
-                    modifier = Modifier.semantics { role = Role.RadioButton },
+                    modifier = Modifier.bouncy(0.9f).semantics { role = Role.RadioButton },
                     shapes = when (i) {
                         0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
                         StatusFilter.entries.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
@@ -54,12 +54,13 @@ fun SummitFilters(model: CimsViewModel, modifier: Modifier = Modifier) {
         ToggleButton(
             checked = model.essentialOnly,
             onCheckedChange = { model.essentialOnly = it },
+            modifier = Modifier.bouncy(0.9f),
             colors = ToggleButtonDefaults.colors(
                 checkedContainerColor = MaterialTheme.colorScheme.tertiary,
                 checkedContentColor = MaterialTheme.colorScheme.onTertiary,
             ),
             icon = {
-                Icon(painterResource(if (model.essentialOnly) R.drawable.ic_star_fill else R.drawable.ic_star), null)
+                Icon(painterResource(if (model.essentialOnly) R.drawable.ic_star_fill else R.drawable.ic_star), null, Modifier.jumpOn(model.essentialOnly))
             },
         ) { Text(stringResource(R.string.filter_essential)) }
     }

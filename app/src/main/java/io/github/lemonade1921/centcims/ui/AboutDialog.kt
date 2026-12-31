@@ -14,6 +14,7 @@ import io.github.lemonade1921.centcims.R
 @Composable
 fun AboutDialog(onDismiss: () -> Unit) = AlertDialog(
     onDismissRequest = onDismiss,
+    modifier = Modifier.popIn(),
     title = { Text(stringResource(R.string.app_name)) },
     text = { Column(Modifier.verticalScroll(rememberScrollState())) { Text(stringResource(R.string.about_text)) } },
     confirmButton = { TextButton(onDismiss) { Text(stringResource(R.string.close)) } },

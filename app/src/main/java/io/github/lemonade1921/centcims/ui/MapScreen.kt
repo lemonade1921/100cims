@@ -34,6 +34,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.graphics.createBitmap
@@ -76,7 +77,7 @@ private val HOME: LatLngBounds = LatLngBounds.from(42.9, 3.35, 40.5, 0.15)
 private val LIMITS: LatLngBounds = LatLngBounds.from(43.1, 3.6, 40.3, -0.1)
 
 @Composable
-fun MapScreen(model: CimsViewModel, ui: UiState, focus: String?, onFocused: () -> Unit) {
+fun MapScreen(model: CimsViewModel, ui: UiState, focus: String?, onFocused: () -> Unit, bottom: Dp) {
     val context = LocalContext.current
     val dark = LocalDarkTheme.current
     val settings by model.settings.collectAsStateWithLifecycle()
@@ -86,6 +87,7 @@ fun MapScreen(model: CimsViewModel, ui: UiState, focus: String?, onFocused: () -
     var map by remember { mutableStateOf<MapLibreMap?>(null) }
     var style by remember { mutableStateOf<Style?>(null) }
     var about by rememberSaveable { mutableStateOf(false) }
+    val barHeight by rememberUpdatedState(with(density) { bottom.roundToPx() })
     val onSelect by rememberUpdatedState { id: String -> model.selectedId = id }
 
     val mapDescription = stringResource(R.string.map_description)
@@ -116,7 +118,7 @@ fun MapScreen(model: CimsViewModel, ui: UiState, focus: String?, onFocused: () -
             val saved = camera
             if (saved != null) m.cameraPosition = saved
             // Fitting the bounds needs the size of the view.
-            else view.doOnLayout { m.moveCamera(CameraUpdateFactory.newLatLngBounds(HOME, 0)) }
+            else view.doOnLayout { m.moveCamera(CameraUpdateFactory.newLatLngBounds(HOME, 0, 0, 0, barHeight)) }
             // Saved as it changes: on leaving the tab, the saved state is written before the map is disposed.
             m.addOnCameraIdleListener { camera = m.cameraPosition }
             m.addOnMapClickListener { point ->
@@ -204,15 +206,15 @@ fun MapScreen(model: CimsViewModel, ui: UiState, focus: String?, onFocused: () -
         FloatingActionButton(
             onClick = {
                 map?.let { m ->
-                    m.getCameraForLatLngBounds(HOME, intArrayOf(0, 0, 0, 0), 0.0, 0.0)
+                    m.getCameraForLatLngBounds(HOME, intArrayOf(0, 0, 0, barHeight), 0.0, 0.0)
                         ?.let { m.animateCamera(CameraUpdateFactory.newCameraPosition(it)) }
                 }
             },
-            modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = bottom + 4.dp).bouncy(0.86f),
         ) { Icon(painterResource(R.drawable.ic_recenter), stringResource(R.string.map_show_all)) }
         Surface(
             onClick = { about = true },
-            modifier = Modifier.align(Alignment.BottomStart).padding(8.dp),
+            modifier = Modifier.align(Alignment.BottomStart).padding(start = 8.dp, bottom = bottom + 4.dp).bouncy(),
             shape = MaterialTheme.shapes.small,
             color = colors.surface.copy(alpha = 0.85f),
         ) {

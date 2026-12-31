@@ -1,6 +1,7 @@
 package io.github.lemonade1921.centcims.ui
 
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,7 +25,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
@@ -33,6 +38,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.lemonade1921.centcims.CimsViewModel
 import io.github.lemonade1921.centcims.R
@@ -41,13 +47,20 @@ import io.github.lemonade1921.centcims.data.MAX_STAGE
 import io.github.lemonade1921.centcims.data.Progress
 import io.github.lemonade1921.centcims.data.STAGE_SIZE
 import java.time.LocalDate
+import kotlin.math.roundToInt
+import kotlinx.coroutines.delay
 
 @Composable
-fun ProgressScreen(model: CimsViewModel, ui: UiState) {
+fun ProgressScreen(model: CimsViewModel, ui: UiState, bottom: Dp) {
     val p = ui.progress
+    // Kept here, outside the list, so that scrolling back up does not play them again.
+    val fraction by animateFromZero(p.stageCount.toFloat() / STAGE_SIZE, Springs.slow())
+    val count by animateFromZero(p.stageCount.toFloat(), spring(1f, Spring.StiffnessVeryLow))
+    var entered by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { delay(1000); entered = true }
     LazyColumn(
         Modifier.fillMaxSize().statusBarsPadding(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = bottom + 8.dp),
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
         item {
@@ -57,8 +70,8 @@ fun ProgressScreen(model: CimsViewModel, ui: UiState) {
                 style = MaterialTheme.typography.headlineMedium,
             )
         }
-        item { Hero(p) }
-        item { Stages(p.stagesDone) }
+        item { Hero(p, { fraction }, { count.roundToInt() }) }
+        item { Stages(p.stagesDone, popIn = !entered) }
         item { Section(stringResource(R.string.summary)) }
         val facts = listOfNotNull(
             Triple(R.string.fact_all, "${p.done.size} / ${p.total}", null),
@@ -75,6 +88,7 @@ fun ProgressScreen(model: CimsViewModel, ui: UiState) {
                 SegmentedListItem(
                     onClick = { model.selectedId = summit.id },
                     shapes = shapes,
+                    modifier = Modifier.bouncy(0.96f),
                     colors = colors,
                     supportingContent = { Text(summit.name) },
                     trailingContent = number,
@@ -122,10 +136,7 @@ fun Section(title: String) = Text(
 )
 
 @Composable
-private fun Hero(p: Progress) {
-    val fraction by animateFloatAsState(
-        p.stageCount.toFloat() / STAGE_SIZE, MaterialTheme.motionScheme.slowSpatialSpec(), label = "stage",
-    )
+private fun Hero(p: Progress, fraction: () -> Float, count: () -> Int) {
     val finished = p.stagesDone >= MAX_STAGE
     Surface(
         Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -141,11 +152,11 @@ private fun Hero(p: Progress) {
                 style = MaterialTheme.typography.titleMedium,
             )
             Row(verticalAlignment = Alignment.Bottom) {
-                Text("${p.stageCount}", Modifier.alignByBaseline(), style = MaterialTheme.typography.displayLarge)
+                Text("${count()}", Modifier.alignByBaseline(), style = MaterialTheme.typography.displayLarge)
                 Text(" / $STAGE_SIZE", Modifier.alignByBaseline(), style = MaterialTheme.typography.headlineSmall)
             }
             LinearWavyProgressIndicator(
-                { fraction.coerceIn(0f, 1f) },
+                { fraction().coerceIn(0f, 1f) },
                 Modifier.fillMaxWidth(),
                 trackColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.2f),
             )
@@ -166,7 +177,7 @@ private fun Hero(p: Progress) {
 
 /** The five recognitions, from 100 to 500 summits. */
 @Composable
-private fun Stages(stagesDone: Int) {
+private fun Stages(stagesDone: Int, popIn: Boolean) {
     val shapes = listOf(
         MaterialShapes.Cookie4Sided, MaterialShapes.Clover4Leaf, MaterialShapes.Cookie7Sided,
         MaterialShapes.Cookie9Sided, MaterialShapes.SoftBurst,
@@ -177,7 +188,7 @@ private fun Stages(stagesDone: Int) {
             val count = (i + 1) * STAGE_SIZE
             val description = stringResource(if (reached) R.string.stage_reached else R.string.stage_not_reached, count)
             Surface(
-                Modifier.size(60.dp).clearAndSetSemantics { contentDescription = description },
+                (if (popIn) Modifier.popIn(i) else Modifier).size(60.dp).clearAndSetSemantics { contentDescription = description },
                 shape = shape.toShape(),
                 color = if (reached) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.surfaceContainerHighest,
                 contentColor = if (reached) MaterialTheme.colorScheme.onTertiary else MaterialTheme.colorScheme.onSurfaceVariant,

@@ -30,8 +30,8 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -106,12 +106,12 @@ fun SummitSheet(
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (ascents.isEmpty()) {
-                    Button({ adding = true }, Modifier.weight(1f)) { Text(stringResource(R.string.add_ascent)) }
+                    Button({ adding = true }, Modifier.weight(1f).bouncy()) { Text(stringResource(R.string.add_ascent)) }
                 } else {
-                    FilledTonalButton({ adding = true }, Modifier.weight(1f)) { Text(stringResource(R.string.add_another_ascent)) }
+                    FilledTonalButton({ adding = true }, Modifier.weight(1f).bouncy()) { Text(stringResource(R.string.add_another_ascent)) }
                 }
                 if (onShowOnMap != null) {
-                    OutlinedButton(onShowOnMap) { Text(stringResource(R.string.show_on_map)) }
+                    OutlinedButton(onShowOnMap, Modifier.bouncy()) { Text(stringResource(R.string.show_on_map)) }
                 }
             }
 
@@ -127,7 +127,7 @@ fun SummitSheet(
                                 { Text(ascent.note) }
                             },
                             trailingContent = {
-                                IconButton({ deleting = ascent }) {
+                                IconButton({ deleting = ascent }, Modifier.bouncy(0.8f)) {
                                     Icon(painterResource(R.drawable.ic_delete), stringResource(R.string.delete_ascent))
                                 }
                             },
@@ -151,6 +151,7 @@ fun SummitSheet(
     deleting?.let { ascent ->
         AlertDialog(
             onDismissRequest = { deleting = null },
+            modifier = Modifier.popIn(),
             title = { Text(stringResource(R.string.delete_ascent_question)) },
             text = { Text(stringResource(R.string.delete_ascent_detail, summit.name, dates.format(ascent.date))) },
             confirmButton = {
@@ -170,10 +171,11 @@ private fun AddAscentDialog(summit: Summit, onDismiss: () -> Unit, onAdd: (Ascen
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.popIn(),
         title = { Text(summit.name) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                FilledTonalButton({ picking = true }, Modifier.fillMaxWidth()) {
+                FilledTonalButton({ picking = true }, Modifier.fillMaxWidth().bouncy()) {
                     Icon(painterResource(R.drawable.ic_event), null, Modifier.size(ButtonDefaults.IconSize))
                     Text(dateFormatter().format(date), Modifier.padding(start = 8.dp))
                 }
@@ -193,7 +195,7 @@ private fun AddAscentDialog(summit: Summit, onDismiss: () -> Unit, onAdd: (Ascen
             }
         },
         confirmButton = {
-            Button({ onAdd(Ascent(summit.id, date, note.trim())) }) { Text(stringResource(R.string.save)) }
+            Button({ onAdd(Ascent(summit.id, date, note.trim())) }, Modifier.bouncy()) { Text(stringResource(R.string.save)) }
         },
         dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
@@ -256,7 +258,7 @@ fun SummitBadge(summit: Summit, done: Boolean, size: Dp) {
         summit.essential -> Triple(MaterialShapes.Gem.toShape(), colors.tertiaryContainer, colors.onTertiaryContainer)
         else -> Triple(MaterialShapes.Circle.toShape(), colors.surfaceContainerHighest, colors.onSurfaceVariant)
     }
-    Surface(Modifier.size(size), shape = shape, color = container, contentColor = content) {
+    Surface(Modifier.jumpOn(done).size(size), shape = shape, color = container, contentColor = content) {
         Box(contentAlignment = Alignment.Center) {
             Icon(
                 painterResource(

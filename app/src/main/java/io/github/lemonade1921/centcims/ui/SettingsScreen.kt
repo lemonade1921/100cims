@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.lemonade1921.centcims.CATALAN
@@ -53,12 +54,12 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 @Composable
-fun SettingsScreen(model: CimsViewModel) {
+fun SettingsScreen(model: CimsViewModel, bottom: Dp) {
     val settings by model.settings.collectAsStateWithLifecycle()
     var about by rememberSaveable { mutableStateOf(false) }
     Column(
         Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState())
-            .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
+            .padding(start = 16.dp, end = 16.dp, bottom = bottom + 8.dp),
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
         Text(
@@ -84,6 +85,7 @@ private fun Appearance(settings: Settings, update: ((Settings) -> Settings) -> U
                 selected = settings.theme == mode,
                 onClick = { update { it.copy(theme = mode) } },
                 shape = SegmentedButtonDefaults.itemShape(i, ThemeMode.entries.size),
+                modifier = Modifier.bouncy(),
             ) { Text(stringResource(mode.label)) }
         }
     }
@@ -146,7 +148,7 @@ private fun Toggle(
 ) = SegmentedListItem(
     onClick = onToggle,
     shapes = ListItemDefaults.segmentedShapes(index, count),
-    modifier = Modifier.semantics {
+    modifier = Modifier.bouncy(0.96f).semantics {
         role = Role.Switch
         toggleableState = ToggleableState(on)
     },
@@ -161,6 +163,7 @@ private fun Row(index: Int, count: Int, @DrawableRes icon: Int, title: String, d
     SegmentedListItem(
         onClick = onClick,
         shapes = ListItemDefaults.segmentedShapes(index, count),
+        modifier = Modifier.bouncy(0.96f),
         colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         leadingContent = { Icon(painterResource(icon), null) },
         supportingContent = detail?.let { { Text(it) } },

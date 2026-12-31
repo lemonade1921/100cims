@@ -38,6 +38,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.lemonade1921.centcims.CimsViewModel
 import io.github.lemonade1921.centcims.R
@@ -52,7 +53,7 @@ private enum class Sort(@StringRes val label: Int) {
 }
 
 @Composable
-fun ListScreen(model: CimsViewModel, ui: UiState) {
+fun ListScreen(model: CimsViewModel, ui: UiState, bottom: Dp) {
     var query by rememberSaveable { mutableStateOf("") }
     var sort by rememberSaveable { mutableStateOf(Sort.Name) }
     val done = ui.progress.done
@@ -114,13 +115,14 @@ fun ListScreen(model: CimsViewModel, ui: UiState) {
         }
         LazyColumn(
             state = listState,
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = bottom + 8.dp),
             verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
         ) {
             itemsIndexed(shown, key = { _, s -> s.id }) { i, summit ->
                 SegmentedListItem(
                     onClick = { model.selectedId = summit.id },
                     shapes = ListItemDefaults.segmentedShapes(i, shown.size),
+                    modifier = Modifier.animateItem(placementSpec = Springs.move).bouncy(0.96f),
                     colors = ListItemDefaults.segmentedColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainer,
                     ),
