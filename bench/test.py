@@ -10,6 +10,7 @@ pid=lambda: subprocess.run(["adb","shell",f"pidof {APP}"],capture_output=True,te
 def rec(name,fn):
     p=subprocess.Popen(["adb","shell",f"screenrecord --size 540x1200 --bit-rate 6000000 /sdcard/{name}.mp4"])
     time.sleep(2); fn(); time.sleep(2); shell("pkill -2 screenrecord"); p.wait(20); time.sleep(1); adb("pull",f"/sdcard/{name}.mp4",f"{name}.mp4")
+shell("settings put global hide_error_dialogs 1"); shell("am force-stop com.google.android.apps.nexuslauncher")
 try:
     start(35); shot("1-mapa"); p0=pid()
     tap("Cims",4); shot("2-cims")
