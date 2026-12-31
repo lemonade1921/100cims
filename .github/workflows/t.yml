@@ -1,0 +1,33 @@
+name: Prova de la versio
+on: { push: { branches: ["prova/versio"] } }
+permissions: { contents: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/mapa
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: |
+          keytool -genkeypair -keystore /tmp/t.jks -alias 100cims -storepass provaprova -keyalg RSA -validity 100 -dname CN=prova
+          SIGNING_KEYSTORE=/tmp/t.jks SIGNING_PASSWORD=provaprova ./gradlew assembleRelease
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disk-size: 6G
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb install -r app/build/outputs/apk/release/app-release.apk
+            python3 bench/test.py || true
+      - run: |
+          echo "::notice title=prova::$(python3 -c "print(open('result.txt').read().replace('%','%25').replace(chr(10),'%0A'))")"
+          cp -r out /tmp/out; git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout -q --orphan resultats/versio; git rm -rfq --cached .; mkdir -p r; cp /tmp/out/* r/; git add -f r; git commit -qm r; git push -qf origin HEAD
