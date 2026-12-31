@@ -6,7 +6,6 @@ import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -115,7 +114,9 @@ private fun tabChange(from: Tab, to: Tab): ContentTransform {
             slideInHorizontally(Springs.move) { side * it / 4 } +
                 scaleIn(Springs.gentle(), initialScale = 0.94f) + fadeIn(tween(180))
         },
-        initialContentExit = if (from == Tab.Map) ExitTransition.KeepUntilTransitionsFinished else {
+        initialContentExit = if (from == Tab.Map) {
+            slideOutHorizontally(tween(500)) { 0 } // goes nowhere: it only keeps the map there while it is covered
+        } else {
             slideOutHorizontally(Springs.move) { -side * it / 6 } + fadeOut(tween(140))
         },
         targetContentZIndex = if (to == Tab.Map) 0f else 1f,
