@@ -1,0 +1,4 @@
+cold frames=79 fps=3.9 mean=256ms p95=486ms max=869ms encode=210.3 render=0.0 draws=71
+warm1 frames=85 fps=4.2 mean=240ms p95=420ms max=503ms encode=187.2 render=0.0 draws=83
+warm2 frames=90 fps=4.4 mean=227ms p95=386ms max=456ms encode=184.1 render=0.0 draws=81
+DONE
