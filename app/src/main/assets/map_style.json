@@ -7,11 +7,10 @@
    "type": "vector",
    "url": "pmtiles://asset://map.pmtiles"
   },
-  "terrain": {
-   "type": "raster-dem",
-   "url": "pmtiles://asset://terrain.pmtiles",
-   "tileSize": 256,
-   "encoding": "terrarium"
+  "relief": {
+   "type": "raster",
+   "url": "pmtiles://asset://relief.pmtiles",
+   "tileSize": 512
   }
  },
  "layers": [
@@ -35,7 +34,8 @@
     "Polygon"
    ],
    "paint": {
-    "fill-color": "$bg"
+    "fill-color": "$bg",
+    "fill-antialias": false
    }
   },
   {
@@ -76,8 +76,10 @@
      1,
      9,
      0
-    ]
-   }
+    ],
+    "fill-antialias": false
+   },
+   "maxzoom": 9
   },
   {
    "id": "landuse",
@@ -152,18 +154,16 @@
      0.4,
      10,
      1
-    ]
+    ],
+    "fill-antialias": false
    }
   },
   {
-   "id": "hillshade",
-   "type": "hillshade",
-   "source": "terrain",
+   "id": "relief",
+   "type": "raster",
+   "source": "relief",
    "paint": {
-    "hillshade-shadow-color": "$shadow",
-    "hillshade-highlight-color": "$highlight",
-    "hillshade-accent-color": "$shadow",
-    "hillshade-exaggeration": [
+    "raster-opacity": [
      "interpolate",
      [
       "linear"
@@ -172,12 +172,14 @@
       "zoom"
      ],
      6,
-     0.35,
+     $reliefFar,
      11,
-     0.45,
+     $reliefNear,
      15,
-     0.25
-    ]
+     $reliefClose
+    ],
+    "raster-brightness-max": $reliefWhite,
+    "raster-fade-duration": 0
    }
   },
   {
@@ -220,7 +222,8 @@
     "Polygon"
    ],
    "paint": {
-    "fill-color": "$water"
+    "fill-color": "$water",
+    "fill-antialias": true
    }
   },
   {
@@ -338,10 +341,6 @@
     ]
    ],
    "minzoom": 12,
-   "layout": {
-    "line-cap": "round",
-    "line-join": "round"
-   },
    "paint": {
     "line-color": "$track",
     "line-width": [
@@ -427,10 +426,6 @@
     ]
    ],
    "minzoom": 11,
-   "layout": {
-    "line-cap": "round",
-    "line-join": "round"
-   },
    "paint": {
     "line-color": "$roadCase",
     "line-width": [
@@ -471,10 +466,6 @@
     ]
    ],
    "minzoom": 11,
-   "layout": {
-    "line-cap": "round",
-    "line-join": "round"
-   },
    "paint": {
     "line-color": "$road",
     "line-width": [

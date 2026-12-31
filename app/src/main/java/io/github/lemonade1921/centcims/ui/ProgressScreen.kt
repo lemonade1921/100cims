@@ -1,8 +1,5 @@
 package io.github.lemonade1921.centcims.ui
 
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
-import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,10 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItemDefaults
@@ -32,13 +25,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -63,14 +51,11 @@ fun ProgressScreen(model: CimsViewModel, ui: UiState) {
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
         item {
-            Row(Modifier.fillMaxWidth().padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    stringResource(R.string.tab_progress),
-                    Modifier.weight(1f).semantics { heading() },
-                    style = MaterialTheme.typography.headlineMedium,
-                )
-                DataMenu(model)
-            }
+            Text(
+                stringResource(R.string.tab_progress),
+                Modifier.padding(start = 8.dp, top = 8.dp).semantics { heading() },
+                style = MaterialTheme.typography.headlineMedium,
+            )
         }
         item { Hero(p) }
         item { Stages(p.stagesDone) }
@@ -130,7 +115,7 @@ fun ProgressScreen(model: CimsViewModel, ui: UiState) {
 }
 
 @Composable
-private fun Section(title: String) = Text(
+fun Section(title: String) = Text(
     title,
     Modifier.padding(start = 8.dp, top = 24.dp, bottom = 8.dp).semantics { heading() },
     style = MaterialTheme.typography.titleLarge,
@@ -203,34 +188,4 @@ private fun Stages(stagesDone: Int) {
             }
         }
     }
-}
-
-@Composable
-private fun DataMenu(model: CimsViewModel) {
-    var open by remember { mutableStateOf(false) }
-    var about by rememberSaveable { mutableStateOf(false) }
-    val export = rememberLauncherForActivityResult(CreateDocument("application/json")) { it?.let(model::export) }
-    val import = rememberLauncherForActivityResult(OpenDocument()) { it?.let(model::import) }
-    Box {
-        IconButton({ open = true }) { Icon(painterResource(R.drawable.ic_more_vert), stringResource(R.string.more)) }
-        DropdownMenu(open, { open = false }) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.export)) },
-                leadingIcon = { Icon(painterResource(R.drawable.ic_download), null) },
-                onClick = { open = false; export.launch("100cims-${LocalDate.now()}.json") },
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.import_file)) },
-                leadingIcon = { Icon(painterResource(R.drawable.ic_upload), null) },
-                // Some file managers label .json files as plain text or as unknown binary data.
-                onClick = { open = false; import.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.about)) },
-                leadingIcon = { Icon(painterResource(R.drawable.ic_info), null) },
-                onClick = { open = false; about = true },
-            )
-        }
-    }
-    if (about) AboutDialog { about = false }
 }

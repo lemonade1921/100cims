@@ -1,0 +1,28 @@
+name: Mapa sense connexió
+description: Genera els fitxers del mapa, o els recupera de la memòria cau si l'script no ha canviat.
+runs:
+  using: composite
+  steps:
+    - id: cau
+      uses: actions/cache@v4
+      with:
+        path: app/src/main/assets/*.pmtiles
+        key: mapa-${{ hashFiles('tools/build_map.py', 'tools/region.geojson') }}
+    - if: steps.cau.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        gh release download --repo protomaps/go-pmtiles --pattern '*Linux_x86_64.tar.gz' --output - | sudo tar -xz -C /usr/local/bin pmtiles
+        python3 -m venv "$RUNNER_TEMP/venv"
+        "$RUNNER_TEMP/venv/bin/pip" install -q -r tools/requirements.txt
+        # Protomaps publica un mapa cada dia i només conserva els darrers.
+        for dies in 0 1 2 3 4 5 6; do
+          data=$(date -u -d "-$dies day" +%Y%m%d)
+          if curl -sfI "https://build.protomaps.com/$data.pmtiles" >/dev/null; then break; fi
+          data=""
+        done
+        [ -n "$data" ] || { echo "::error::No hi ha cap mapa recent a Protomaps"; exit 1; }
+        "$RUNNER_TEMP/venv/bin/python" tools/build_map.py "$data" | tee mapa.txt
+        echo "::notice title=Mapa $data::$(paste -sd' ' mapa.txt)"
+        rm mapa.txt

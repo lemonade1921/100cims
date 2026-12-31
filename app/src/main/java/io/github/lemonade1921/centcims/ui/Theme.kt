@@ -1,13 +1,20 @@
 package io.github.lemonade1921.centcims.ui
 
-import androidx.compose.foundation.isSystemInDarkTheme
+import android.os.Build
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -48,6 +55,18 @@ private val Dark = darkColorScheme(
     outline = Color(0xFF8A938A), outlineVariant = Color(0xFF414942),
 )
 
+/** Whether the app is showing its dark theme, which may differ from the phone's. */
+val LocalDarkTheme = staticCompositionLocalOf { false }
+
+/** Android offers colours taken from the wallpaper from version 12 on. */
+val hasWallpaperColors = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+private fun ColorScheme.onBlack() = copy(
+    background = Color.Black, surface = Color.Black, surfaceContainerLowest = Color.Black,
+    surfaceContainerLow = Color(0xFF0C0E0C), surfaceContainer = Color(0xFF121512),
+    surfaceContainerHigh = Color(0xFF1B1F1B), surfaceContainerHighest = Color(0xFF252A25),
+)
+
 @OptIn(ExperimentalTextApi::class)
 private fun bricolage(weight: Int) = Font(
     R.font.bricolage_grotesque, FontWeight(weight),
@@ -66,11 +85,22 @@ private val Type = Typography().run {
 }
 
 @Composable
-fun CentCimsTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    MaterialExpressiveTheme(
-        colorScheme = if (dark) Dark else Light,
-        motionScheme = MotionScheme.expressive(),
-        typography = Type,
-        content = content,
-    )
+fun CentCimsTheme(dark: Boolean, black: Boolean, wallpaperColors: Boolean, content: @Composable () -> Unit) {
+    val context = LocalContext.current
+    val colors = remember(context, dark, black, wallpaperColors) {
+        val base = when {
+            !wallpaperColors || !hasWallpaperColors -> if (dark) Dark else Light
+            dark -> dynamicDarkColorScheme(context)
+            else -> dynamicLightColorScheme(context)
+        }
+        if (dark && black) base.onBlack() else base
+    }
+    CompositionLocalProvider(LocalDarkTheme provides dark) {
+        MaterialExpressiveTheme(
+            colorScheme = colors,
+            motionScheme = MotionScheme.expressive(),
+            typography = Type,
+            content = content,
+        )
+    }
 }

@@ -6,7 +6,6 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
 import android.os.Bundle
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -42,6 +41,7 @@ import androidx.core.view.doOnLayout
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.lemonade1921.centcims.CimsViewModel
 import io.github.lemonade1921.centcims.R
 import io.github.lemonade1921.centcims.StatusFilter
@@ -64,6 +64,7 @@ import org.maplibre.android.style.expressions.Expression.zoom
 import org.maplibre.android.style.layers.Property
 import org.maplibre.android.style.layers.PropertyFactory.*
 import org.maplibre.android.style.layers.SymbolLayer
+import org.maplibre.android.style.sources.GeoJsonOptions
 import org.maplibre.android.style.sources.GeoJsonSource
 import org.maplibre.geojson.Feature
 import org.maplibre.geojson.FeatureCollection
@@ -77,7 +78,8 @@ private val LIMITS: LatLngBounds = LatLngBounds.from(43.1, 3.6, 40.3, -0.1)
 @Composable
 fun MapScreen(model: CimsViewModel, ui: UiState, focus: String?, onFocused: () -> Unit) {
     val context = LocalContext.current
-    val dark = isSystemInDarkTheme()
+    val dark = LocalDarkTheme.current
+    val settings by model.settings.collectAsStateWithLifecycle()
     val colors = MaterialTheme.colorScheme
     val density = LocalDensity.current
     var camera by rememberSaveable { mutableStateOf<CameraPosition?>(null) }
@@ -88,7 +90,11 @@ fun MapScreen(model: CimsViewModel, ui: UiState, focus: String?, onFocused: () -
 
     val mapDescription = stringResource(R.string.map_description)
     val view = remember {
-        MapView(context, MapLibreMapOptions.createFromAttributes(context).textureMode(true)).apply {
+        // A SurfaceView, not textureMode(true): a TextureView copies the whole map once more on every frame.
+        val options = MapLibreMapOptions.createFromAttributes(context)
+            .textureMode(false)
+            .foregroundLoadColor(colors.surface.toArgb())
+        MapView(context, options).apply {
             onCreate(Bundle())
             contentDescription = mapDescription
         }
@@ -127,7 +133,7 @@ fun MapScreen(model: CimsViewModel, ui: UiState, focus: String?, onFocused: () -
         }
     }
 
-    LaunchedEffect(map, dark) {
+    LaunchedEffect(map, dark, colors) {
         style = null
         val icons = mapOf(
             "done" to peakIcon(context, colors.primary, colors.surface, done = true),
@@ -136,7 +142,8 @@ fun MapScreen(model: CimsViewModel, ui: UiState, focus: String?, onFocused: () -
         )
         map?.setStyle(Style.Builder().fromJson(mapStyle(context, dark))) { s ->
             icons.forEach { (name, bitmap) -> s.addImage(name, bitmap) }
-            s.addSource(GeoJsonSource(SUMMITS))
+            // Above this zoom the same tiles are reused instead of being cut again at every step.
+            s.addSource(GeoJsonSource(SUMMITS, GeoJsonOptions().withMaxZoom(12)))
             s.addLayer(
                 SymbolLayer(SUMMITS, SUMMITS).withProperties(
                     iconImage(get("icon")),
@@ -171,6 +178,9 @@ fun MapScreen(model: CimsViewModel, ui: UiState, focus: String?, onFocused: () -
     LaunchedEffect(style, shown) {
         style?.getSourceAs<GeoJsonSource>(SUMMITS)
             ?.setGeoJson(FeatureCollection.fromFeatures(shown.map { it.toFeature(it.id in ui.progress.done) }))
+    }
+    LaunchedEffect(style, settings.relief) {
+        style?.getLayer("relief")?.setProperties(visibility(if (settings.relief) Property.VISIBLE else Property.NONE))
     }
     LaunchedEffect(map, focus) {
         val m = map ?: return@LaunchedEffect

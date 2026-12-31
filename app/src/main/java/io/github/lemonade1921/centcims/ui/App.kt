@@ -38,6 +38,7 @@ enum class Tab(@StringRes val label: Int, @DrawableRes val icon: Int, @DrawableR
     Map(R.string.tab_map, R.drawable.ic_map, R.drawable.ic_map_fill),
     List(R.string.tab_list, R.drawable.ic_landscape, R.drawable.ic_landscape_fill),
     Progress(R.string.tab_progress, R.drawable.ic_trophy, R.drawable.ic_trophy_fill),
+    Settings(R.string.tab_settings, R.drawable.ic_settings, R.drawable.ic_settings_fill),
 }
 
 @Composable
@@ -86,6 +87,7 @@ fun CentCimsApp(model: CimsViewModel = viewModel()) {
                     Tab.Map -> MapScreen(model, ui, focus, onFocused = { focus = null })
                     Tab.List -> ListScreen(model, ui)
                     Tab.Progress -> ProgressScreen(model, ui)
+                    Tab.Settings -> SettingsScreen(model)
                 }
             }
         }

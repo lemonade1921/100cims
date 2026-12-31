@@ -12,12 +12,23 @@ android {
         applicationId = "io.github.lemonade1921.centcims"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "1.0.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
+    }
+    // The signing key never lives in the repository: CI gets it from the secrets (see README.md).
+    val keystore = System.getenv("SIGNING_KEYSTORE")
+    if (keystore != null) {
+        signingConfigs.create("release") {
+            storeFile = file(keystore)
+            storePassword = System.getenv("SIGNING_PASSWORD")
+            keyAlias = "100cims"
+            keyPassword = System.getenv("SIGNING_PASSWORD")
+        }
     }
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
@@ -40,7 +51,7 @@ kotlin {
 }
 
 val checkMapAssets = tasks.register("checkMapAssets") {
-    val files = listOf("map.pmtiles", "terrain.pmtiles").map { layout.projectDirectory.file("src/main/assets/$it").asFile }
+    val files = listOf("map.pmtiles", "relief.pmtiles").map { layout.projectDirectory.file("src/main/assets/$it").asFile }
     doLast {
         files.filterNot { it.exists() }.forEach {
             throw GradleException("Missing ${it.name}. Build the offline map first: see \"Offline map\" in README.md")
