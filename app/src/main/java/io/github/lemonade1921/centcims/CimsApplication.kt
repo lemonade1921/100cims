@@ -8,7 +8,7 @@ import io.github.lemonade1921.centcims.data.Summit
 import io.github.lemonade1921.centcims.data.loadSummits
 import org.maplibre.android.MapLibre
 import org.maplibre.android.WellKnownTileServer
-import org.maplibre.android.maps.renderer.RenderingEngine
+import org.maplibre.android.RenderingEngine
 import java.util.Locale
 
 /** The app is in Catalan whatever the language of the phone. */
