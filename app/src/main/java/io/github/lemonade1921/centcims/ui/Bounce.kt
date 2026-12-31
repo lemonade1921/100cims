@@ -81,13 +81,14 @@ fun Modifier.popIn(order: Int = 0): Modifier = composed {
     }
 }
 
-/** Jumps when [key] changes, but not when it is first shown. */
-fun Modifier.jumpOn(key: Any): Modifier = composed {
+/** Jumps when [key] changes to something [worthIt], but not when it is first shown. */
+fun Modifier.jumpOn(key: Any, worthIt: Boolean = true): Modifier = composed {
     val scale = remember { Animatable(1f) }
     var last by remember { mutableStateOf(key) }
     LaunchedEffect(key) {
         if (key == last) return@LaunchedEffect
         last = key
+        if (!worthIt) return@LaunchedEffect scale.snapTo(1f)
         scale.snapTo(0.6f)
         scale.animateTo(1f, spring(0.3f, Spring.StiffnessMedium))
     }

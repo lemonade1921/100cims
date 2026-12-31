@@ -70,7 +70,7 @@ private fun BarItem(tab: Tab, selected: Boolean, onClick: () -> Unit) {
         Icon(
             painterResource(if (selected) tab.selectedIcon else tab.icon),
             if (selected) null else name, // when selected, the name itself is there to be read
-            Modifier.jumpOn(selected),
+            Modifier.jumpOn(selected, worthIt = selected),
             tint = content,
         )
         AnimatedVisibility(
